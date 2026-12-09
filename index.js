@@ -1,6 +1,8 @@
 import express from "express";
 import cors from 'cors';
 import mongoose from "mongoose";
+import dns from 'node:dns';
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 
 import { getHome, getDataForCards, getArticle } from "./controllers/clientController.js";
 import { updateViewOfArticle, createCard, createArticle, getPreview, createPreview, patchPreview, deletePreview, getAllCards, getAllArticles, uploadImage, updateArticle, getArticleByCardId, getArticleForEdit, updateCard, getPreviewById } from './controllers/adminController.js';
@@ -20,19 +22,19 @@ app.use(express.json());
 app.use(express.static('public'));
 app.set('etag', false);
 
-// для клиента
+// for client
 app.get('/', getHome);
 app.get('/:id', getDataForCards);
 app.get('/programming/:id', getArticle);
 app.get('/projects/:id', getArticle);
 app.get('/modeling/:id', getArticle);
 
-// для обновления количества просмотров
+// for updating view count
 app.patch('/programming/:id', updateViewOfArticle);
 app.patch('/projects/:id', updateViewOfArticle);
 app.patch('/modeling/:id', updateViewOfArticle);
 
-// для админа
+// for admin
 app.get('/admin/getAllCards', getAllCards);
 app.get('/admin/getAllArticles', getAllArticles);
 app.post('/admin/create-card', createCard);
@@ -49,7 +51,7 @@ app.post('/admin/preview', createPreview);
 app.patch('/admin/preview', patchPreview);
 app.delete('/admin/preview/:id', deletePreview);
 
-// для редактирования статьи
+// for editing article
 app.get('/admin/edit-article/:id', getArticle);
 
 app.patch('/admin/edit-article', updateArticle);

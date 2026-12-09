@@ -21,7 +21,7 @@ const Card = new Schema({
   },
   isPublished: {
     type: Boolean,
-    default: false // <--- По умолчанию это черновик!
+    default: false // <--- Draft by default!
   },
 });
 

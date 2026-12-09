@@ -22,7 +22,7 @@ export const upload = multer({
 
 export const uploadImageToGCS = (file) => {
   return new Promise((resolve, reject) => {
-    if (!file) reject('Файл не найден');
+    if (!file) reject('File not found');
 
     const newFileName = `blog_${Date.now()}_${file.originalname.replace(/\s/g, '_')}`;
     const fileUpload = bucket.file(newFileName);

@@ -53,7 +53,7 @@ async function updateCard(req, res) {
     const { id, name, description, choose, image, pseudoName } = req.body;
 
     if (!id) {
-      return res.status(400).json({ message: "Не указан ID карточки" });
+      return res.status(400).json({ message: "Card ID is not specified" });
     }
 
     const updatedCard = await Card.findByIdAndUpdate(id, {
@@ -65,18 +65,18 @@ async function updateCard(req, res) {
     }, { new: true });
 
     if (!updatedCard) {
-      return res.status(404).json({ message: "Карточка не найдена" });
+      return res.status(404).json({ message: "Card not found" });
     }
 
     res.status(200).json({
       status: 200,
-      message: "Карточка успешно обновлена",
+      message: "Card updated successfully",
       card: updatedCard
     });
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Ошибка при обновлении карточки" });
+    res.status(500).json({ message: "Error updating card" });
   }
 }
 
@@ -85,7 +85,7 @@ async function createArticle(req, res) {
     const { cardId, content, isPublished } = req.body;
 
     if (!cardId) {
-      return res.status(400).json({ message: "Не передан ID карточки (cardId)" });
+      return res.status(400).json({ message: "Card ID (cardId) is not provided" });
     }
 
     const newArticle = new Article({
@@ -103,12 +103,12 @@ async function createArticle(req, res) {
     res.status(200).json({
       status: 200,
       id: savedArticle._id,
-      message: "Статья создана"
+      message: "Article created"
     });
 
   } catch (err) {
-    console.error("Ошибка create:", err);
-    res.status(500).json({ message: "Ошибка при создании статьи" });
+    console.error("Create error:", err);
+    res.status(500).json({ message: "Error creating article" });
   }
 };
 
@@ -118,13 +118,13 @@ async function getArticleByCardId(req, res) {
     const article = await Article.findOne({ card: cardId });
 
     if (!article) {
-      return res.status(404).json({ message: "Статья еще не создана" });
+      return res.status(404).json({ message: "Article has not been created yet" });
     }
 
     res.status(200).json(article);
   } catch (err) {
     console.log(err);
-    res.status(500).json({ message: "Ошибка сервера" });
+    res.status(500).json({ message: "Server error" });
   }
 }
 
@@ -142,7 +142,7 @@ async function getArticleForEdit(req, res) {
     }
 
     if (!card) {
-      return res.status(404).json({ message: "Карточка не найдена" });
+      return res.status(404).json({ message: "Card not found" });
     }
 
     const article = await Article.findOne({ card: card._id });
@@ -167,7 +167,7 @@ async function getArticleForEdit(req, res) {
 
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Ошибка сервера" });
+    res.status(500).json({ message: "Server error" });
   }
 };
 
@@ -198,7 +198,7 @@ async function deletePreview(req, res) {
 }
 
 async function patchPreview(req, res) {
-  await Preview.findByIdAndUpdate(req.body._id, { content: req.body.content }) // тут
+  await Preview.findByIdAndUpdate(req.body._id, { content: req.body.content })
     .then((data) => {
       if (data) {
         return res.status(200).json({ status: 200 });
@@ -258,7 +258,7 @@ async function getAllArticles(req, res) {
 async function uploadImage(req, res) {
   try {
     if (!req.file) {
-      return res.status(400).json({ message: 'Файл не загружен' });
+      return res.status(400).json({ message: 'No file uploaded' });
     }
 
     const imageUrl = await uploadImageToGCS(req.file);
@@ -269,7 +269,7 @@ async function uploadImage(req, res) {
     });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: 'Ошибка сервера' });
+    res.status(500).json({ message: 'Server error' });
   }
 };
 
@@ -281,17 +281,17 @@ async function updateArticle(req, res) {
     const article = await Article.findByIdAndUpdate(id, { content }, { new: true });
 
     if (!article) {
-      return res.status(404).json({ message: "Статья не найдена" });
+      return res.status(404).json({ message: "Article not found" });
     }
 
     if (typeof isPublished !== 'undefined') {
       await Card.findByIdAndUpdate(article.card, { isPublished: isPublished });
     }
 
-    res.status(200).json({ status: 200, message: "Обновлено" });
+    res.status(200).json({ status: 200, message: "Updated" });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ message: "Ошибка обновления" });
+    res.status(500).json({ message: "Update error" });
   }
 };
 
